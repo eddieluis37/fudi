@@ -1,0 +1,148 @@
+/**
+ * ============================================================================
+ * FUDI POS - GLOBAL Z-INDEX SYSTEM
+ * ============================================================================
+ * Sistema de capas Z-Index para toda la aplicación
+ * Usar SIEMPRE estas clases en lugar de z-[valor]
+ * ============================================================================
+ */
+
+/* ============================
+   LAYER 1: Base Content
+   ============================ */
+.z-base {
+    z-index: 0 !important;
+}
+
+.z-elevated {
+    z-index: 10 !important;
+}
+
+/* ============================
+   LAYER 2: Navigation
+   ============================ */
+.z-sidebar {
+    z-index: 1000 !important;
+}
+
+.z-navigation {
+    z-index: 2000 !important;
+}
+
+/* ============================
+   LAYER 3: Header Sticky
+   ============================ */
+.z-header {
+    z-index: 3000 !important;
+}
+
+/* ============================
+   LAYER 4: Dropdowns
+   ============================ */
+.z-dropdown {
+    z-index: 4000 !important;
+}
+
+/* ============================
+   LAYER 5: Modals & Overlays
+   ============================ */
+.z-modal-overlay {
+    z-index: 5000 !important;
+}
+
+.z-modal {
+    z-index: 5001 !important;
+}
+
+.z-modal-content {
+    z-index: 5002 !important;
+}
+
+/* ============================
+   LAYER 6: Tooltips
+   ============================ */
+.z-tooltip {
+    z-index: 6000 !important;
+}
+
+/* ============================
+   LAYER 7: Notifications (MAX)
+   ============================ */
+.z-toast {
+    z-index: 9999 !important;
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+
+/* Overlay para modals */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 5000 !important;
+}
+
+/* Container de modal */
+.modal-container {
+    position: fixed;
+    inset: 0;
+    z-index: 5001 !important;
+    overflow-y: auto;
+}
+
+/* Contenido del modal */
+.modal-content {
+    position: relative;
+    z-index: 5002 !important;
+}
+
+/* Header sticky */
+.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 3000 !important;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+    position: absolute;
+    z-index: 4000 !important;
+}
+
+/* Toast container */
+.toast-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 9999 !important;
+    pointer-events: none;
+}
+
+/* ============================================================================
+   INPUT STYLES - Better visibility
+   ============================================================================ */
+
+.input-field {
+    @apply w-full px-4 py-3 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 rounded-xl text-gray-900 dark:text-white font-medium text-base placeholder-gray-500 dark:placeholder-gray-400 focus:border-indigo-500 dark:focus:border-indigo-400 focus:ring-4 focus:ring-indigo-200 dark:focus:ring-indigo-800 transition-all duration-200;
+}
+
+.select-field {
+    @apply input-field cursor-pointer;
+}
+
+.number-field {
+    @apply input-field font-semibold;
+}
+
+/* ============================================================================
+   DEBUGGING HELPERS (Comentar en producción)
+   ============================================================================ */
+/*
+.z-header { outline: 3px solid red !important; }
+.z-dropdown { outline: 3px solid blue !important; }
+.z-modal { outline: 3px solid green !important; }
+.z-toast { outline: 3px solid yellow !important; }
+*/
